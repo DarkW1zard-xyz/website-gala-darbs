@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Help — Community Site</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <h1>Mental Health Support</h1>
+        <p class="tagline">A small community site for questions, self-checks, and a simple ticket/support system.</p>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#questions">Questions / Quiz</a>
+            <a href="#tickets">Support Tickets</a>
+            <a href="#resources">Resources & Privacy</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="panel">
+            <h2>Welcome</h2>
+            <p>This site is an informational and support-first space. It's not a replacement for professional help. Use the quiz for quick self-reflection and submit a ticket if you want to record a concern or request support from the community.</p>
+        </section>
+
+        <section id="questions" class="panel">
+            <h2>Mental Health Questions (Quick Self-Check)</h2>
+            <p>This short questionnaire is for self-reflection only. If you are in crisis, see <a href="#resources">Resources</a> below.</p>
+            <form id="quiz-form">
+                <div class="question">
+                    <label>1. Over the past 2 weeks, how often have you felt little interest or pleasure in doing things?</label>
+                    <select name="q1" required>
+                        <option value="0">Not at all</option>
+                        <option value="1">Several days</option>
+                        <option value="2">More than half the days</option>
+                        <option value="3">Nearly every day</option>
+                    </select>
+                </div>
+                <div class="question">
+                    <label>2. Over the past 2 weeks, how often have you felt down, depressed, or hopeless?</label>
+                    <select name="q2" required>
+                        <option value="0">Not at all</option>
+                        <option value="1">Several days</option>
+                        <option value="2">More than half the days</option>
+                        <option value="3">Nearly every day</option>
+                    </select>
+                </div>
+                <div class="question">
+                    <label>3. Over the past 2 weeks, how often have you had trouble falling or staying asleep, or sleeping too much?</label>
+                    <select name="q3" required>
+                        <option value="0">Not at all</option>
+                        <option value="1">Several days</option>
+                        <option value="2">More than half the days</option>
+                        <option value="3">Nearly every day</option>
+                    </select>
+                </div>
+                <div class="question">
+                    <label>4. Over the past 2 weeks, how often have you felt tired or had little energy?</label>
+                    <select name="q4" required>
+                        <option value="0">Not at all</option>
+                        <option value="1">Several days</option>
+                        <option value="2">More than half the days</option>
+                        <option value="3">Nearly every day</option>
+                    </select>
+                </div>
+                <div class="question">
+                    <label>5. Over the past 2 weeks, how often have you had poor appetite or overeating?</label>
+                    <select name="q5" required>
+                        <option value="0">Not at all</option>
+                        <option value="1">Several days</option>
+                        <option value="2">More than half the days</option>
+                        <option value="3">Nearly every day</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit">Submit quiz</button>
+                    <button type="button" id="quiz-reset">Reset</button>
+                </div>
+            </form>
+            <div id="quiz-result" class="result" aria-live="polite"></div>
+        </section>
+
+        <section id="tickets" class="panel">
+            <h2>Support Tickets</h2>
+            <p>Use this form to create a private ticket (stored locally in your browser). You can export tickets to a JSON file to share them with someone you trust or a clinician. This site does not send data to any server.</p>
+
+            <form id="ticket-form">
+                <label>Name (optional): <input type="text" name="name" placeholder="Your name"></label>
+                <label>Subject: <input type="text" name="subject" required placeholder="Short subject"></label>
+                <label>Priority:
+                    <select name="priority">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </label>
+                <label>Message:
+                    <textarea name="message" rows="5" required placeholder="Describe the issue or how we can help"></textarea>
+                </label>
+                <div class="form-actions">
+                    <button type="submit">Submit Ticket</button>
+                    <button type="button" id="ticket-clear">Clear Form</button>
+                </div>
+            </form>
+
+            <div class="ticket-controls">
+                <button id="export-tickets">Export Tickets (JSON)</button>
+                <button id="clear-tickets">Delete All Tickets</button>
+            </div>
+
+            <h3>Your Tickets</h3>
+            <ul id="tickets-list" class="tickets-list" aria-live="polite"></ul>
+        </section>
+
+        <section id="resources" class="panel">
+            <h2>Resources & Privacy</h2>
+            <p><strong>Privacy:</strong> Tickets are stored only in your browser's localStorage. They are not sent anywhere by this site. If you clear browser data, tickets will be deleted. Use the export button to save a copy to your device.</p>
+            <p><strong>If you are in crisis:</strong> contact local emergency services or a crisis hotline immediately. International resources: <a href="https://www.opencounseling.com/suicide-hotlines">OpenCounseling — hotlines by country</a>.</p>
+            <p>Other helpful resources:</p>
+            <ul>
+                <li><a href="https://www.who.int/mental_health/en">World Health Organization — Mental health</a></li>
+                <li><a href="https://www.mentalhealth.org.uk/">Mental Health Foundation</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <small>Made for non-professional informational purposes. Not medical advice.</small>
+    </footer>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
